@@ -1,0 +1,6 @@
+.git
+.dev
+bin
+lambda.db
+lambda.db-shm
+lambda.db-wal

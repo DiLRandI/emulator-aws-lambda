@@ -1,0 +1,12 @@
+AWSTemplateFormatVersion: '2010-09-09'
+Transform: AWS::Serverless-2016-10-31
+Resources:
+  DemoFunction:
+    Type: AWS::Serverless::Function
+    Properties:
+      FunctionName: demo
+      Runtime: python3.11
+      Handler: app.handler
+      CodeUri: .
+      Timeout: 3
+      MemorySize: 128

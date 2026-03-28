@@ -1,0 +1,31 @@
+services:
+  lambdad:
+    image: ${DOCKER_IMAGE:-emulator-aws-lambda:local}
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "${LAMBDA_PORT:-3002}:3002"
+    environment:
+      LAMBDA_LISTEN_ADDR: "0.0.0.0:3002"
+      LAMBDA_PUBLIC_BASE_URL: "${LAMBDA_PUBLIC_BASE_URL:-http://127.0.0.1:3002}"
+      LAMBDA_REGION: "${AWS_REGION:-us-east-1}"
+      LAMBDA_ALLOWED_REGIONS: "${AWS_REGION:-us-east-1}"
+      LAMBDA_ACCOUNT_ID: "${LAMBDA_ACCOUNT_ID:-000000000000}"
+      LAMBDA_SQLITE_PATH: "/var/lib/lambdad/lambda.db"
+      LAMBDA_AUTH_MODE: "${LAMBDA_AUTH_MODE:-strict}"
+      LAMBDA_DEFAULT_ACCESS_KEY_ID: "${AWS_ACCESS_KEY_ID:-test}"
+      LAMBDA_DEFAULT_SECRET_ACCESS_KEY: "${AWS_SECRET_ACCESS_KEY:-test}"
+      LAMBDA_DEFAULT_SESSION_TOKEN: "${AWS_SESSION_TOKEN:-}"
+      LAMBDA_SAM_ENDPOINT: "${LAMBDA_SAM_ENDPOINT:-http://host.docker.internal:3001}"
+      LAMBDA_SQS_ENDPOINT: "${LAMBDA_SQS_ENDPOINT:-http://host.docker.internal:9324}"
+      LAMBDA_STATIC_CONFIG: "${LAMBDA_STATIC_CONFIG:-}"
+      LAMBDA_SAM_TEMPLATE: "${LAMBDA_SAM_TEMPLATE:-}"
+      LAMBDA_LOG_LEVEL: "${LAMBDA_LOG_LEVEL:-INFO}"
+    volumes:
+      - lambdad-data:/var/lib/lambdad
+
+volumes:
+  lambdad-data:
+    external: true
+    name: ${DOCKER_VOLUME:-emulator-aws-lambda-data}
