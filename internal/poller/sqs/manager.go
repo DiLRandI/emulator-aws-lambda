@@ -228,10 +228,7 @@ func (m *Manager) renewLeaseLoop(ctx context.Context, mappingUUID string) {
 
 func (m *Manager) collectBatch(ctx context.Context, mapping model.EventSourceMapping) ([]sqstypes.Message, error) {
 	deadline := time.Now().Add(time.Duration(mapping.MaximumBatchingWindowInSeconds) * time.Second)
-	target := mapping.BatchSize
-	if target < 1 {
-		target = 1
-	}
+	target := max(mapping.BatchSize, 1)
 	var messages []sqstypes.Message
 	for int32(len(messages)) < target {
 		maxReceive := int32(10)

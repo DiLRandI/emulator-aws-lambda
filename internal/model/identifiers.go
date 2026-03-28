@@ -2,7 +2,7 @@ package model
 
 import "strings"
 
-func ParseFunctionIdentifier(raw string) (name string, qualifier string) {
+func ParseFunctionIdentifier(raw string) (name, qualifier string) {
 	value := strings.TrimSpace(raw)
 	if value == "" {
 		return "", ""

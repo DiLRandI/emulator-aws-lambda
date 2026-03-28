@@ -217,7 +217,7 @@ type credentialScope struct {
 
 func parseAuthFields(raw string) map[string]string {
 	fields := map[string]string{}
-	for _, part := range strings.Split(raw, ",") {
+	for part := range strings.SplitSeq(raw, ",") {
 		pair := strings.SplitN(strings.TrimSpace(part), "=", 2)
 		if len(pair) == 2 {
 			fields[pair[0]] = strings.Trim(pair[1], " ")
